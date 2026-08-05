@@ -11,12 +11,19 @@
     "statusBar.background": "#0069a8",
     "statusBar.foreground": "#e7e7e7",
     "statusBarItem.hoverBackground": "#0089db",
-    "statusBarItem.remoteBackground": "#0069a8",
+    "statusBarItem.remoteBackground": "#ff60c3",
     "statusBarItem.remoteForeground": "#e7e7e7",
     "titleBar.activeBackground": "#0069a8",
     "titleBar.activeForeground": "#e7e7e7",
     "titleBar.inactiveBackground": "#0069a899",
-    "titleBar.inactiveForeground": "#e7e7e799"
+    "titleBar.inactiveForeground": "#e7e7e799",
+    "activityBarTop.activeBackground": "#0089db",
+    "activityBarTop.background": "#0089db",
+    "activityBarTop.foreground": "#e7e7e7",
+    "activityBarTop.inactiveForeground": "#e7e7e799",
+    "commandCenter.foreground": "#e7e7e7",
+    "statusBar.debuggingBackground": "#0069a8",
+    "statusBar.debuggingForeground": "#e7e7e7"
   },
   "peacock.color": "#0069a8"
 }
