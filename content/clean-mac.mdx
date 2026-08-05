@@ -11,137 +11,492 @@ import { ExternalLink } from "@/app/components/ExternalLink";
 
 ---
 
-See dotfiles for zsh at Github: <ExternalLink href="https://github.com/aukoyy/dotfiles-zsh">dotfiles-zsh</ExternalLink>
+_*Last updated August 5, 2026. The latest version of this guide lives on my Notion page.*_
 
+<ExternalLink
+  href="https://aukoyy.notion.site/Set-up-a-clean-Mac-12d930c774488186810bc28a35297a8a"
+  label="Notion: Set up a clean Mac"
+/>
 
-## Terminal and config
+See dotfiles at Github:
 
-Pick a terminal. I prefer iTerm2.
+<ExternalLink href="https://github.com/aukoyy/dotfiles" label="dotfiles" />
 
-1. Configure iTerm2
-    1. Choose a theme under Profiles → Colors → Color Presets (can be downloaded/imported)
-    2. Disable "Show mark indicators" under Profiles → Terminal
-    3. Remove the marked areas if desired
-2. Set up oh-my-zsh
-    {/* 1. <ExternalLink href="https://ohmyz.sh/">https://ohmyz.sh/</ExternalLink> */}
-3. Set up powerlevel10k
-    1. Or try an alternative
-        1. p10k is currently on life support
-        2. <ExternalLink href="https://www.youtube.com/watch?v=9U8LCjuQzdc">YouTube</ExternalLink>
-    2. <ExternalLink href="https://github.com/romkatv/powerlevel10k">powerlevel10k</ExternalLink>
-4. Add aliases if desired
+## Homebrew package manager
 
-### Remove animation time for dock
+**Install:**
 
-<ExternalLink href="https://www.xda-developers.com/how-accelerate-dock-macos-terminal/#:~:text=If%20you'd%20like%20to,Hit%20Enter%20on%20your%20keyboard">Source link</ExternalLink>
+<ExternalLink href="https://brew.sh/" label="brew.sh" />
 
-First, change your settings to auto hide the dock.
+> ‼️ Follow instructions in terminal to add to path
 
-![hide-show-doc.png](/content/clean-mac/hide-show-doc.png)
+**Bundle:**
 
-```zsh
-# Remove animation
-defaults write com.apple.dock autohide-time-modifier -int 0;killall Dock
-# Remove delay
-defaults write com.apple.dock autohide-delay -float 0; killall Dock
+<ExternalLink
+  href="https://docs.brew.sh/Brew-Bundle-and-Brewfile"
+  label="Brew Bundle and Brewfile"
+/>
+
+## Connect Github
+
+Add computer to github SSH list:
+
+<ExternalLink
+  href="https://github.com/settings/keys"
+  label="GitHub SSH keys settings"
+/>
+
+See guide linked from keys page.
+
+## .dotfiles
+
+<ExternalLink href="https://github.com/aukoyy/dotfiles" label="dotfiles" />
+
+Clone in home folder: `git clone git@github.com:aukoyy/dotfiles-zsh.git`
+
+### **GNU Stow dotfiles symlinking**
+
+<ExternalLink
+  href="https://formulae.brew.sh/formula/stow"
+  label="GNU Stow (Homebrew formula)"
+/>
+
+<ExternalLink href="https://www.gnu.org/software/stow/" label="GNU Stow" />
+
+Manages the symlinks from `~/dotfiles` into `~`. Replaces hand-rolled `ln -sfn`.
+
+The original .zshrc and other conflicting files must be deleted/renamed.
+
+### Install
+
+```
+brew install stow
 ```
 
-### Make hidden apps appear as faded in dock
+### Mental model
 
-```zsh
-# Faded
-defaults write com.apple.Dock showhidden -bool true; killall Dock
-# Revert
-defaults write com.apple.Dock showhidden -bool false; killall Dock
+Each top-level directory in `~/dotfiles` is a **package**.
+Everything inside it mirrors the path **relative to `~`**.
+The package name never appears in the resulting path. In other words, the top level dir names like zsh, git, ghostty are arbitrary names and exist for organisation.
 
 ```
-
-### Insert blank spaces in dock
-
-```zsh
-defaults write com.apple.dock persistent-apps -array-add '{tile-data={}; tile-type="spacer-tile";}'; killall Dock
+dotfiles/
+├── zsh/
+│   ├── .zshrc                          →  ~/.zshrc
+│   ├── .aliases                        →  ~/.aliases
+│   └── .zsh_plugins.txt                →  ~/.zsh_plugins.txt
+├── git/
+│   └── .gitconfig                      →  ~/.gitconfig
+├── ghostty/
+│   └── .config/ghostty/config          →  ~/.config/ghostty/config
+├── starship/
+│   └── .config/starship.toml           →  ~/.config/starship.toml
+└── mise/
+    └── .config/mise/config.toml        →  ~/.config/mise/config.toml
 ```
 
-### Change duration that the screenshot image hangs out
+### Commands
 
-```zsh
-# May no longer work due to changes in macOS
-defaults write com.apple.screencaptureui "thumbnailExpiration" -float 15 && killall SystemUIServer
+```
+cd ~/dotfiles
+
+stow -nv */      # DRY RUN — always do this first
+stow -v  */      # link all packages
+stow -R  */      # restow (unlink + relink) — use after adding files
+stow -D  zsh     # unlink one package
 ```
 
-## Git & GitHub
+Use `*/` not `.` — `.` treats the whole repo as one package and links
+`~/ghostty`, `~/git` etc. into home. `*/` expands to the package list and
+skips hidden dirs like `.git`.
 
-Add your computer to GitHub's SSH key list: <ExternalLink href="https://github.com/settings/keys">github settings</ExternalLink>
+### Verify
 
-### Configure git
-
-```zsh
-git config --global user.name "[name]"
-git config --global user.email "[email of GitHub account]"
-git config --global core.editor "vim"
-git config --list # Lists all settings
+```
+ls -la ~ | grep -E 'zshrc|aliases|gitconfig'
+ls -la ~/.config/
+ghostty +show-config | grep -E 'theme|font'
+mise config
 ```
 
-### Better git log
+## Terminal and config (2026)
 
-Note: Oh My Zsh now has a standard alias for this. This step can be omitted.
+Check load times: `for i in $(seq 1 5); do /usr/bin/time zsh -i -c exit; done`
 
-<ExternalLink href="https://coderwall.com/p/euwpig/a-better-git-log" label="https://coderwall.com/p/euwpig/a-better-git-log" />
+<ExternalLink href="https://ghostty.org/" label="Ghostty" />
 
-- Quick install
-    
-Enter this in the terminal:
+## **Antidote** plugin manager
 
-```zsh
-git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+<ExternalLink href="https://antidote.sh/" label="Antidote" />
+
+Zsh **plugin manager**. Replaces oh-my-zsh's plugin loading.
+
+```jsx
+brew install antidote
 ```
 
-Now `git lg` or `git lg -10` will display all or 10 formatted log lines
+### Nerd Font (prerequisite for the prompt)
 
-To see lines that have changed: `git lg -p`
-    
+Antidote itself doesn't need it, but Starship / Oh My Posh / p10k render glyphs that
+don't exist in normal fonts. Without it the prompt shows boxes (`􏿿`).
+
+```
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+Then in `~/.config/ghostty/config`:
+
+After symlinking, this should be same as `⌘ + ,` in ghostty.
+
+```
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+```
+
+Verify the glyphs render:
+
+```
+echo "\ue0b0 \uf013 \ue702 \uf09b \ue7a8"
+# wrong output:     
+```
+
+Should show: a powerline arrow, a gear, a git icon, the GitHub logo, a Rust icon.
+Boxes or blank space = wrong font, or the font name in the config doesn't match.
+List what's actually installed with `ghostty +list-fonts | grep -i nerd`.
+
+## Configure
+
+**`~/.zsh_plugins.txt`** — one bundle per line. Syntax highlighting must be last.
+
+```
+zsh-users/zsh-completions
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-history-substring-search
+zdharma-continuum/fast-syntax-highlighting
+```
+
+Oh-my-zsh plugins still work here:
+
+```
+ohmyzsh/ohmyzsh path:plugins/git
+ohmyzsh/ohmyzsh path:plugins/aws
+```
+
+**`~/.zshrc`** — note the Homebrew path, not `~/.antidote`.
+
+```
+source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
+antidote load
+```
+
+## Verify
+
+| Check             | Command                    | Expected            |
+| ----------------- | -------------------------- | ------------------- |
+| Antidote loaded   | `antidote --version`       | version string      |
+| Plugin file found | `antidote list`            | one line per bundle |
+| Repos cloned      | `ls $(antidote home)`      | one dir per bundle  |
+| Static file built | `ls -l ~/.zsh_plugins.zsh` | exists, non-zero    |
+| Installed fonts   | `ghostty +show-config`     | fonts listed        |
+
+Functional test (visual):
+
+- **Autosuggestions** — retype a past command → grey completion, accept with `→`
+- **Syntax highlighting** — `ls` green, `lsss` red
+- **History substring** — type 2–3 chars, `↑` filters instead of walking history
+- **Completions** — `git che<TAB>` → `checkout`
+
+### After changing `.zsh_plugins.txt`
+
+```
+antidote update    # update cloned plugins
+exec zsh           # regenerate static file and reload
+```
+
+## **Starship** prompt engine
+
+<ExternalLink href="https://starship.rs/" label="Starship" />
+
+Prompt engine. Replaces powerlevel10k. Requires a Nerd Font (see antidote-setup).
+
+```
+curl -sS https://starship.rs/install.sh | sh
+```
+
+### Config
+
+Lives in dotfiles, symlinked into place with gnu stow
+
+Apply a preset — **write to the real path, not through the symlink**:
+
+```
+starship preset catppuccin-powerline -o ~/dotfiles/starship.toml --force
+```
+
+Browse presets with screenshots:
+
+<ExternalLink href="https://starship.rs/presets/" label="Starship presets" />
+
+List locally: `starship preset --list`
+
+Matches the Ghostty `catppuccin-mocha` theme. Flavour is set by `palette` in the toml
+(`catppuccin_mocha` / `frappe` / `macchiato` / `latte`).
+
+### `.zshrc`
+
+Order matters — Starship goes last, after `antidote load`.
+
+```
+eval "$(starship init zsh)"
+```
+
+### Two-line prompt
+
+Info on top, `❯` underneath. Needs both:
+
+```toml
+format = """...$line_break$character"""
+
+[line_break]
+disabled = false # this one did it
+```
+
+`add_newline = true` (top-level) is separate — that's the blank line _above_ the whole prompt.
+
+### Verify
+
+```
+starship --version
+starship timings          # per-module cost
+```
+
+### Trimming
+
+Powerline presets show every detected runtime. On a TS/AWS machine that's noise:
+
+```toml
+[nodejs]
+disabled = true
+
+[time]
+disabled = true
+```
+
+## VSCode and dev tools
+
+<ExternalLink
+  href="https://code.visualstudio.com/"
+  label="Visual Studio Code"
+/>
+
+Install code as PATH keyword: `⌘ + Shift + P` → `Shell Command: Install 'code' command in PATH`
+
+<ExternalLink
+  href="https://claude.com/product/claude-code"
+  label="Claude Code"
+/>
+
+<ExternalLink
+  href="https://www.docker.com/products/docker-desktop/?at_exp=DO103.B"
+  label="Docker Desktop"
+/>
 
 ### **Make 'git open' open the repository in the browser**
 
 `npm install --global git-open`
 
-Use by typing `git open` in a repository.
+Use by typing `git open` in a reposetory.
 
-<ExternalLink href="https://www.npmjs.com/package/git-open?activeTab=readme">git-open on npm</ExternalLink>
+Docs:
 
-## Copy .dotfiles
+<ExternalLink
+  href="https://www.npmjs.com/package/git-open?activeTab=readme"
+  label="git-open (npm)"
+/>
 
-```zsh
-# In home folder 
-git clone git@github.com:aukoyy/dotfiles-zsh.git
+### Env handler
+
+<ExternalLink href="https://mise.jdx.dev/" label="mise" />
+
+### Neovim
+
+<ExternalLink href="https://neovim.io/" label="Neovim" />
+
+## MacOS Defaults
+
+<ExternalLink
+  href="https://macos-defaults.com/dock/autohide.html"
+  label="Dock autohide"
+/>
+
+<ExternalLink
+  href="https://macos-defaults.com/dock/autohide-time-modifier.html"
+  label="Dock autohide time modifier"
+/>
+
+<ExternalLink
+  href="https://macos-defaults.com/dock/autohide-delay.html"
+  label="Dock autohide delay"
+/>
+
+Hidden is faded: `defaults write com.apple.Dock showhidden -bool true; killall Dock`
+
+## Improve finder GUI
+
+- View → Show path bar
+- View → Show tab bar
+- View → Show status bar
+- View → Sort by → Snap to grid
+- More options: Show View Options (⌘J)
+
+## Text replacements
+
+| Replace    | With                |
+| ---------- | ------------------- |
+| `-^`       | ↑                   |
+| `->`       | →                   |
+| `-v`       | ↓                   |
+| `<-`       | ←                   |
+| `<->`      | ↔                   |
+| `**`       | ✱                   |
+| `/bul`     | •                   |
+| `/cmd`     | ⌘                   |
+| `/control` | ⌃                   |
+| `/deg`     | °                   |
+| `/euro`    | €                   |
+| `/globe`   | 🌐                  |
+| `/idk`     | ¯\_(ツ)\_/¯         |
+| `/inf`     | ∞                   |
+| `/j`       | ✔                   |
+| `/opt`     | ⌥                   |
+| `/pound`   | £                   |
+| `/shift`   | ⇧                   |
+| `/tlf`     | +47 num             |
+| `/tm`      | ™                   |
+| `/x`       | ✘                   |
+| `gm`       | example@gmail.com   |
+| `mvhø`     | Med Vennlig Hilsen, |
+| `orgv`     | num                 |
+
+## Folders
+
+```bash
+mkdir ~/code && mkdir ~/torrenting && mkdir ~/youtube && mkdir ~/bots
 ```
 
-## Brew
+# Applications
 
-**Install:** <ExternalLink href="https://brew.sh/">brew.sh</ExternalLink>
+<ExternalLink href="https://www.google.com/chrome/" label="Chrome" />
 
-**Bundle:** <ExternalLink href="https://docs.brew.sh/Brew-Bundle-and-Brewfile">Brew-Bundle-and-Brewfile</ExternalLink>
+<ExternalLink
+  href="https://www.logitech.com/en-eu/software/logi-options-plus"
+  label="Logi Options+"
+/>
 
-> ‼️ Follow the instructions in the terminal to add to PATH
+<ExternalLink href="https://rectangleapp.com/" label="Rectangle" />
 
+<ExternalLink href="https://1password.com/downloads/mac" label="1Password" />
 
-Update Homebrew and packages:
+<ExternalLink href="https://www.notion.com/desktop" label="Notion" />
 
-- Run `brew update` (may take several minutes)
-- Then run `brew upgrade`
+<ExternalLink href="https://cleanshot.com/" label="CleanShot" />
 
-## Other Apps
+<ExternalLink href="https://wisprflow.ai/" label="Wispr Flow" />
 
-<ExternalLink href="https://www.bresink.com/osx/0TinkerTool/download.php">Tinker tool</ExternalLink>
+<ExternalLink
+  href="https://freedom.to/downloads?utm_source=dashboard"
+  label="Freedom"
+/>
 
-KeyStrokePro - displays key shortcuts while typing
+<ExternalLink
+  href="https://www.elmedia-video-player.com/"
+  label="Elmedia Player"
+/>
 
-YouTube downloader: <ExternalLink href="https://github.com/yt-dlp/yt-dlp">yt-dlp</ExternalLink>
+<ExternalLink href="https://mullvad.net/en" label="Mullvad VPN" />
 
-<ExternalLink href="https://formulae.brew.sh/formula/yt-dlp#default">yt-dlp from brew</ExternalLink>
+<ExternalLink href="https://displaybuddy.app/" label="DisplayBuddy" />
 
-Add to aliases:
-```zsh
-alias yt='yt-dlp -f bestvideo+bestaudio --merge-output-format mp4 -o "~/youtube-downloads/%(uploader)s - %(title).200s [%(duration/60.0)dm].%(ext)s" '
-alias yta='yt-dlp -f bestaudio --extract-audio --audio-format mp3 -o "~/youtube-downloads/%(uploader)s - %(title).200s [%(duration/60.0)dm].%(ext)s" '
-```
+<ExternalLink
+  href="https://helpx.adobe.com/no/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-desktop-app-from-web.html"
+  label="Adobe Creative Cloud"
+/>
+
+<ExternalLink
+  href="https://www.blackmagicdesign.com/products/davinciresolve"
+  label="DaVinci Resolve"
+/>
+
+<ExternalLink href="https://www.affinity.studio/" label="Affinity" />
+
+<ExternalLink href="https://pdfexpert.com/" label="PDF Expert" />
+
+<ExternalLink href="https://numi.app/" label="Numi" />
+
+<ExternalLink href="https://eggerapps.at/postico2/" label="Postico 2" />
+
+- BitTorrent Web
+
+## **App store**
+
+- Whisper Transcription
+- Slack
+- Things 3
+- Tripmode
+- Keystroke Pro
+- Marked 3
+- Bulder
+- Subscription Day
+
+### Brew or command line installs
+
+Youtube downloader:
+
+<ExternalLink href="https://github.com/yt-dlp/yt-dlp" label="yt-dlp (GitHub)" />
+
+<ExternalLink
+  href="https://formulae.brew.sh/formula/yt-dlp#default"
+  label="yt-dlp (Homebrew)"
+/>
+
+<ExternalLink
+  href="https://www.macstories.net/stories/introducing-remctl-the-power-user-reminders-cli-for-macos-and-ai-agents/"
+  label="remctl — Power User Reminders CLI"
+/>
+
+<ExternalLink href="https://typst.app/open-source" label="Typst" />
+
+## Apps I consider
+
+<ExternalLink href="https://mac-stats.com/" label="Mac Stats" />
+
+<ExternalLink href="https://www.typeless.com/" label="Typeless" />
+
+<ExternalLink
+  href="https://www.bresink.com/osx/0TinkerTool/download.php"
+  label="TinkerTool"
+/>
+
+## Other
+
+- Discord
+- Telegram
+- Flightly
+- Grammarly
+- Infuse
+- Karabiner elements (for alt-tab)
+- PhotoCuller
+- Photomator
+- Spotify
+- Cursor
+- Remind me faster
+
+## Get from old mac
+
+If you are simply resetting an old mac, make sure to grab everything you need:
+
+- Go over and commit+push dotfiles
+- Rectangle: export user settings
+- Brewfile
+  - **Create Brewfile:** `brew bundle dump --force` (explained in bundle link)
+  - Personally I like a clean install, but the brewfile is still nice as reference
