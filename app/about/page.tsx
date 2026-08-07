@@ -64,7 +64,7 @@ export default function About() {
                 </p>
               </div>
               <Link
-                href="/about/øyvind-aukner-cv.pdf"
+                href="/about/oyvind-aukner-cv.pdf"
                 target="_blank"
                 className="flex space-x-1 text-lg font-semibold cursor-pointer link"
               >
