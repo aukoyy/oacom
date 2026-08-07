@@ -66,6 +66,8 @@ export default function HomeClient({ publishedPosts }: HomeClientProps) {
               , <br />a Cloud and
               <br />
               full-stack Engineer
+              <br />
+              based in Oslo
             </p>
           </div>
         </div>
