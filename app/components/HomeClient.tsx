@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { PostData } from '@/lib/mdx';
+import { PostData } from "@/lib/mdx";
 
 interface HomeClientProps {
   publishedPosts: PostData[];
@@ -14,12 +14,12 @@ export default function HomeClient({ publishedPosts }: HomeClientProps) {
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return '';
+    if (!dateString) return "";
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
   };
 
@@ -28,7 +28,7 @@ export default function HomeClient({ publishedPosts }: HomeClientProps) {
 
     if (clickCountRef.current === 3) {
       // Triple click detected!
-      window.location.href = 'https://saraaukner.com';
+      window.location.href = "https://saraaukner.com";
       clickCountRef.current = 0; // Reset counter
       if (clickTimeoutRef.current) {
         clearTimeout(clickTimeoutRef.current);
@@ -57,8 +57,16 @@ export default function HomeClient({ publishedPosts }: HomeClientProps) {
             onClick={handleImageClick}
           />
           <div>
-            <h1 className='text-4xl'>Hello!</h1>
-            <p className="text-lg">I am <Link href="/about" className="link">Øyvind</Link>, <br />a Cloud and<br />platform Engineer</p>
+            <h1 className="text-4xl">Hello!</h1>
+            <p className="text-lg">
+              I am{" "}
+              <Link href="/about" className="link">
+                Øyvind
+              </Link>
+              , <br />a Cloud and
+              <br />
+              full-stack Engineer
+            </p>
           </div>
         </div>
         <h2 className="mt-24 text-3xl text-gray-500">Posts</h2>
@@ -66,7 +74,10 @@ export default function HomeClient({ publishedPosts }: HomeClientProps) {
           {publishedPosts.map((post) => (
             <article key={post.slug} className="pb-6 border-b border-gray-200">
               <h3 className="text-xl font-bold">
-                <Link href={`/posts/${post.slug}`} className="transition-colors hover:text-sky-700">
+                <Link
+                  href={`/posts/${post.slug}`}
+                  className="transition-colors hover:text-sky-700"
+                >
                   {post.title}
                 </Link>
               </h3>
