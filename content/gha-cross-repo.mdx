@@ -7,8 +7,6 @@ excerpt: "My guide to setting up GitHub Actions to trigger workflows across repo
 publish: true
 ---
 
-import { ExternalLink } from "@/app/components/ExternalLink";
-
 ---
 
 
@@ -34,7 +32,7 @@ However, apart from some boilerplate, we are missing the `app-token` step, which
 **Step 1: Create a GitHub App**
 Go to GitHub App settings:
 
-Navigate to <ExternalLink href="https://github.com/settings/apps">GitHub App Settings</ExternalLink>
+Navigate to [GitHub App Settings](https://github.com/settings/apps)
 Or: GitHub → Settings → Developer settings → GitHub Apps
 Click "New GitHub App"
 Fill out the basic information:
@@ -90,7 +88,7 @@ gha-example-infra (the target repo)
 
 Go to your repository settings:
 
-Navigate to <ExternalLink href="https://github.com/aukoyy/gha-example-self/settings/secrets/actions">Repository Secrets Settings</ExternalLink>
+Navigate to [Repository Secrets Settings](https://github.com/aukoyy/gha-example-self/settings/secrets/actions)
 Or: Your repo → Settings → Secrets and variables → Actions
 Add the secrets:
 
@@ -142,8 +140,9 @@ jobs:
 ```
 
 ### Code used in this example
-<ExternalLink href="https://github.com/aukoyy/gha-example-self/blob/main/.github/workflows/dispatch-infra-dev.yml">gha-example-self dispatch file</ExternalLink>
-<br />
-<ExternalLink href="https://github.com/aukoyy/gha-example-infra">gha-example-infra repository</ExternalLink>
+
+[gha-example-self dispatch file](https://github.com/aukoyy/gha-example-self/blob/main/.github/workflows/dispatch-infra-dev.yml)
+
+[gha-example-infra repository](https://github.com/aukoyy/gha-example-infra)
 
 Feel free to copy the full workflow and test it out yourself! You can trigger the workflow from the Actions tab in GitHub, and you should see it dispatch the workflow in `gha-example-infra` successfully.

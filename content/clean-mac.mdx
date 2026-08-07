@@ -7,57 +7,35 @@ excerpt: "My personal guide to setting up a clean Mac for development."
 publish: true
 ---
 
-import { ExternalLink } from "@/app/components/ExternalLink";
-
----
-
-_*Last updated August 5, 2026. The latest version of this guide lives on my Notion page.*_
-
-<ExternalLink
-  href="https://aukoyy.notion.site/Set-up-a-clean-Mac-12d930c774488186810bc28a35297a8a"
-  label="Notion: Set up a clean Mac"
-/>
+_*Last updated August 5, 2026. The latest version of this guide lives on my Notion page.*_ [Notion: Set up a clean Mac](https://aukoyy.notion.site/Set-up-a-clean-Mac-12d930c774488186810bc28a35297a8a)
 
 ## Homebrew package manager
 
-**Install:**
-
-<ExternalLink href="https://brew.sh/" label="brew.sh" />
+**Install:** [brew.sh](https://brew.sh/)
 
 > ‼️ Follow instructions in terminal to add to path
 
-**Bundle:**
-
-<ExternalLink
-  href="https://docs.brew.sh/Brew-Bundle-and-Brewfile"
-  label="Brew Bundle and Brewfile"
-/>
+**Bundle:** [Brew Bundle and Brewfile](https://docs.brew.sh/Brew-Bundle-and-Brewfile)
 
 ## Connect Github
 
 Add computer to github SSH list:
 
-<ExternalLink
-  href="https://github.com/settings/keys"
-  label="GitHub SSH keys settings"
-/>
+[GitHub SSH keys settings](https://github.com/settings/keys)
 
 See guide linked from keys page.
 
 ## Dotfiles
 
-<ExternalLink href="https://github.com/aukoyy/dotfiles" label="dotfiles" />
+[dotfiles](https://github.com/aukoyy/dotfiles)
 
 Clone in home folder: `git clone git@github.com:aukoyy/dotfiles-zsh.git`
 
 ### **GNU Stow dotfiles symlinking**
 
-<ExternalLink
-  href="https://formulae.brew.sh/formula/stow"
-  label="GNU Stow (Homebrew formula)"
-/>
+[GNU Stow (Homebrew formula)](https://formulae.brew.sh/formula/stow)
 
-<ExternalLink href="https://www.gnu.org/software/stow/" label="GNU Stow" />
+[GNU Stow](https://www.gnu.org/software/stow/)
 
 Manages the symlinks from `~/dotfiles` into `~`. Replaces hand-rolled `ln -sfn`.
 
@@ -119,11 +97,11 @@ mise config
 
 Check load times: `for i in $(seq 1 5); do /usr/bin/time zsh -i -c exit; done`
 
-<ExternalLink href="https://ghostty.org/" label="Ghostty" />
+[Ghostty](https://ghostty.org/)
 
 ## **Antidote** plugin manager
 
-<ExternalLink href="https://antidote.sh/" label="Antidote" />
+[Antidote](https://antidote.sh/)
 
 Zsh **plugin manager**. Replaces oh-my-zsh's plugin loading.
 
@@ -199,7 +177,7 @@ Functional test (visual):
 
 - **Autosuggestions** — retype a past command → grey completion, accept with `→`
 - **Syntax highlighting** — `ls` green, `lsss` red
-- **History substring** — type 2–3 chars, `↑` filters instead of walking history
+- **History substring** — type 2-3 chars, `↑` filters instead of walking history
 - **Completions** — `git che<TAB>` → `checkout`
 
 ### After changing `.zsh_plugins.txt`
@@ -211,7 +189,7 @@ exec zsh           # regenerate static file and reload
 
 ## **Starship** prompt engine
 
-<ExternalLink href="https://starship.rs/" label="Starship" />
+[Starship](https://starship.rs/)
 
 Prompt engine. Replaces powerlevel10k. Requires a Nerd Font (see antidote-setup).
 
@@ -231,7 +209,7 @@ starship preset catppuccin-powerline -o ~/dotfiles/starship.toml --force
 
 Browse presets with screenshots:
 
-<ExternalLink href="https://starship.rs/presets/" label="Starship presets" />
+[Starship presets](https://starship.rs/presets/)
 
 List locally: `starship preset --list`
 
@@ -280,22 +258,13 @@ disabled = true
 
 ## VSCode and dev tools
 
-<ExternalLink
-  href="https://code.visualstudio.com/"
-  label="Visual Studio Code"
-/>
+[Visual Studio Code](https://code.visualstudio.com/)
 
 Install code as PATH keyword: `⌘ + Shift + P` → `Shell Command: Install 'code' command in PATH`
 
-<ExternalLink
-  href="https://claude.com/product/claude-code"
-  label="Claude Code"
-/>
+[Claude Code](https://claude.com/product/claude-code)
 
-<ExternalLink
-  href="https://www.docker.com/products/docker-desktop/?at_exp=DO103.B"
-  label="Docker Desktop"
-/>
+[Docker Desktop](https://www.docker.com/products/docker-desktop/?at_exp=DO103.B)
 
 ### **Make 'git open' open the repository in the browser**
 
@@ -305,35 +274,23 @@ Use by typing `git open` in a reposetory.
 
 Docs:
 
-<ExternalLink
-  href="https://www.npmjs.com/package/git-open?activeTab=readme"
-  label="git-open (npm)"
-/>
+[git-open (npm)](https://www.npmjs.com/package/git-open?activeTab=readme)
 
 ### Env handler
 
-<ExternalLink href="https://mise.jdx.dev/" label="mise" />
+[mise](https://mise.jdx.dev/)
 
 ### Neovim
 
-<ExternalLink href="https://neovim.io/" label="Neovim" />
+[Neovim](https://neovim.io/)
 
 ## MacOS Defaults
 
-<ExternalLink
-  href="https://macos-defaults.com/dock/autohide.html"
-  label="Dock autohide"
-/>
+[Dock autohide](https://macos-defaults.com/dock/autohide.html)
 
-<ExternalLink
-  href="https://macos-defaults.com/dock/autohide-time-modifier.html"
-  label="Dock autohide time modifier"
-/>
+[Dock autohide time modifier](https://macos-defaults.com/dock/autohide-time-modifier.html)
 
-<ExternalLink
-  href="https://macos-defaults.com/dock/autohide-delay.html"
-  label="Dock autohide delay"
-/>
+[Dock autohide delay](https://macos-defaults.com/dock/autohide-delay.html)
 
 Hidden is faded: `defaults write com.apple.Dock showhidden -bool true; killall Dock`
 
@@ -382,54 +339,39 @@ mkdir ~/code && mkdir ~/torrenting && mkdir ~/youtube && mkdir ~/bots
 
 # Applications
 
-<ExternalLink href="https://www.google.com/chrome/" label="Chrome" />
+[Chrome](https://www.google.com/chrome/)
 
-<ExternalLink
-  href="https://www.logitech.com/en-eu/software/logi-options-plus"
-  label="Logi Options+"
-/>
+[Logi Options+](https://www.logitech.com/en-eu/software/logi-options-plus)
 
-<ExternalLink href="https://rectangleapp.com/" label="Rectangle" />
+[Rectangle](https://rectangleapp.com/)
 
-<ExternalLink href="https://1password.com/downloads/mac" label="1Password" />
+[1Password](https://1password.com/downloads/mac)
 
-<ExternalLink href="https://www.notion.com/desktop" label="Notion" />
+[Notion](https://www.notion.com/desktop)
 
-<ExternalLink href="https://cleanshot.com/" label="CleanShot" />
+[CleanShot](https://cleanshot.com/)
 
-<ExternalLink href="https://wisprflow.ai/" label="Wispr Flow" />
+[Wispr Flow](https://wisprflow.ai/)
 
-<ExternalLink
-  href="https://freedom.to/downloads?utm_source=dashboard"
-  label="Freedom"
-/>
+[Freedom](https://freedom.to/downloads?utm_source=dashboard)
 
-<ExternalLink
-  href="https://www.elmedia-video-player.com/"
-  label="Elmedia Player"
-/>
+[Elmedia Player](https://www.elmedia-video-player.com/)
 
-<ExternalLink href="https://mullvad.net/en" label="Mullvad VPN" />
+[Mullvad VPN](https://mullvad.net/en)
 
-<ExternalLink href="https://displaybuddy.app/" label="DisplayBuddy" />
+[DisplayBuddy](https://displaybuddy.app/)
 
-<ExternalLink
-  href="https://helpx.adobe.com/no/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-desktop-app-from-web.html"
-  label="Adobe Creative Cloud"
-/>
+[Adobe Creative Cloud](https://helpx.adobe.com/no/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-desktop-app-from-web.html)
 
-<ExternalLink
-  href="https://www.blackmagicdesign.com/products/davinciresolve"
-  label="DaVinci Resolve"
-/>
+[DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve)
 
-<ExternalLink href="https://www.affinity.studio/" label="Affinity" />
+[Affinity](https://www.affinity.studio/)
 
-<ExternalLink href="https://pdfexpert.com/" label="PDF Expert" />
+[PDF Expert](https://pdfexpert.com/)
 
-<ExternalLink href="https://numi.app/" label="Numi" />
+[Numi](https://numi.app/)
 
-<ExternalLink href="https://eggerapps.at/postico2/" label="Postico 2" />
+[Postico 2](https://eggerapps.at/postico2/)
 
 - BitTorrent Web
 
@@ -448,30 +390,21 @@ mkdir ~/code && mkdir ~/torrenting && mkdir ~/youtube && mkdir ~/bots
 
 Youtube downloader:
 
-<ExternalLink href="https://github.com/yt-dlp/yt-dlp" label="yt-dlp (GitHub)" />
+[yt-dlp (GitHub)](https://github.com/yt-dlp/yt-dlp)
 
-<ExternalLink
-  href="https://formulae.brew.sh/formula/yt-dlp#default"
-  label="yt-dlp (Homebrew)"
-/>
+[yt-dlp (Homebrew)](https://formulae.brew.sh/formula/yt-dlp#default)
 
-<ExternalLink
-  href="https://www.macstories.net/stories/introducing-remctl-the-power-user-reminders-cli-for-macos-and-ai-agents/"
-  label="remctl — Power User Reminders CLI"
-/>
+[remctl — Power User Reminders CLI](https://www.macstories.net/stories/introducing-remctl-the-power-user-reminders-cli-for-macos-and-ai-agents/)
 
-<ExternalLink href="https://typst.app/open-source" label="Typst" />
+[Typst](https://typst.app/open-source)
 
 ## Apps I consider
 
-<ExternalLink href="https://mac-stats.com/" label="Mac Stats" />
+[Mac Stats](https://mac-stats.com/)
 
-<ExternalLink href="https://www.typeless.com/" label="Typeless" />
+[Typeless](https://www.typeless.com/)
 
-<ExternalLink
-  href="https://www.bresink.com/osx/0TinkerTool/download.php"
-  label="TinkerTool"
-/>
+[TinkerTool](https://www.bresink.com/osx/0TinkerTool/download.php)
 
 ## Other
 

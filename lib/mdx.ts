@@ -1,6 +1,10 @@
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+
+export function isExternalUrl(href: string): boolean {
+  return /^https?:\/\//.test(href);
+}
 
 export interface PostData {
   slug: string;
@@ -13,16 +17,17 @@ export interface PostData {
 }
 
 export function getAllPosts(): PostData[] {
-  const contentDirectory = path.join(process.cwd(), 'content');
+  const contentDirectory = path.join(process.cwd(), "content");
 
   // Get all MDX files
-  const fileNames = fs.readdirSync(contentDirectory)
-    .filter(fileName => fileName.endsWith('.mdx'));
+  const fileNames = fs
+    .readdirSync(contentDirectory)
+    .filter((fileName) => fileName.endsWith(".mdx"));
 
-  const posts: PostData[] = fileNames.map(fileName => {
-    const slug = fileName.replace(/\.mdx$/, '');
+  const posts: PostData[] = fileNames.map((fileName) => {
+    const slug = fileName.replace(/\.mdx$/, "");
     const fullPath = path.join(contentDirectory, fileName);
-    const rawContent = fs.readFileSync(fullPath, 'utf8');
+    const rawContent = fs.readFileSync(fullPath, "utf8");
 
     // Parse frontmatter and content
     const { data: frontmatter, content } = matter(rawContent);
@@ -30,10 +35,10 @@ export function getAllPosts(): PostData[] {
     return {
       slug,
       title: frontmatter.title || slug,
-      date: frontmatter.date || '',
-      excerpt: frontmatter.excerpt || '',
+      date: frontmatter.date || "",
+      excerpt: frontmatter.excerpt || "",
       content,
-      ...frontmatter // Spread any additional frontmatter fields
+      ...frontmatter, // Spread any additional frontmatter fields
     };
   });
 
@@ -46,17 +51,17 @@ export function getAllPosts(): PostData[] {
 
 export function getPostBySlug(slug: string): PostData | null {
   try {
-    const fullPath = path.join(process.cwd(), 'content', `${slug}.mdx`);
-    const rawContent = fs.readFileSync(fullPath, 'utf8');
+    const fullPath = path.join(process.cwd(), "content", `${slug}.mdx`);
+    const rawContent = fs.readFileSync(fullPath, "utf8");
     const { data: frontmatter, content } = matter(rawContent);
 
     return {
       slug,
       title: frontmatter.title || slug,
-      date: frontmatter.date || '',
-      excerpt: frontmatter.excerpt || '',
+      date: frontmatter.date || "",
+      excerpt: frontmatter.excerpt || "",
       content,
-      ...frontmatter
+      ...frontmatter,
     };
   } catch (error) {
     return null;
