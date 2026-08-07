@@ -7,35 +7,53 @@ excerpt: "My personal guide to setting up a clean Mac for development."
 publish: true
 ---
 
-_*Last updated August 5, 2026. The latest version of this guide lives on my Notion page.*_ [Notion: Set up a clean Mac](https://aukoyy.notion.site/Set-up-a-clean-Mac-12d930c774488186810bc28a35297a8a)
+_*Last updated August 7, 2026. The latest version of this guide lives on my Notion page.*_ [Notion: Set up a clean Mac](https://aukoyy.notion.site/Set-up-a-clean-Mac-12d930c774488186810bc28a35297a8a)
 
 ## Homebrew package manager
 
-**Install:** [brew.sh](https://brew.sh/)
+**Install:** https://brew.sh/
 
-> ‼️ Follow instructions in terminal to add to path
+> ‼️ Follow instructions in terminal to add to path
 
-**Bundle:** [Brew Bundle and Brewfile](https://docs.brew.sh/Brew-Bundle-and-Brewfile)
+**Bundle:** https://docs.brew.sh/Brew-Bundle-and-Brewfile
 
 ## Connect Github
 
-Add computer to github SSH list:
+Add computer to github SSH list: https://github.com/settings/keys. See guide linked from keys page.
 
-[GitHub SSH keys settings](https://github.com/settings/keys)
+### **Make 'git open' open the repository in the browser**
 
-See guide linked from keys page.
+`npm install --global git-open`
 
-## Dotfiles
+Use by typing `git open` in a reposetory.
 
-[dotfiles](https://github.com/aukoyy/dotfiles)
+Docs: https://www.npmjs.com/package/git-open?activeTab=readme
+
+## IDE and dev tools
+
+https://cursor.com/
+
+https://code.visualstudio.com/
+
+Install code as PATH keyword (works in either vscode or cursor):
+
+`⌘ + Shift + P` → `Shell Command: Install 'code' command in PATH`
+
+https://claude.com/product/claude-code
+
+https://www.docker.com/products/docker-desktop/?at_exp=DO103.B
+
+## .dotfiles
+
+https://github.com/aukoyy/dotfiles
 
 Clone in home folder: `git clone git@github.com:aukoyy/dotfiles-zsh.git`
 
 ### **GNU Stow dotfiles symlinking**
 
-[GNU Stow (Homebrew formula)](https://formulae.brew.sh/formula/stow)
+https://formulae.brew.sh/formula/stow
 
-[GNU Stow](https://www.gnu.org/software/stow/)
+https://www.gnu.org/software/stow/
 
 Manages the symlinks from `~/dotfiles` into `~`. Replaces hand-rolled `ln -sfn`.
 
@@ -97,11 +115,11 @@ mise config
 
 Check load times: `for i in $(seq 1 5); do /usr/bin/time zsh -i -c exit; done`
 
-[Ghostty](https://ghostty.org/)
+https://ghostty.org/
 
 ## **Antidote** plugin manager
 
-[Antidote](https://antidote.sh/)
+https://antidote.sh/
 
 Zsh **plugin manager**. Replaces oh-my-zsh's plugin loading.
 
@@ -138,7 +156,9 @@ Should show: a powerline arrow, a gear, a git icon, the GitHub logo, a Rust icon
 Boxes or blank space = wrong font, or the font name in the config doesn't match.
 List what's actually installed with `ghostty +list-fonts | grep -i nerd`.
 
-## Configure
+!CleanShot 2026-08-04 at 15.15.01.png
+
+### Configure
 
 **`~/.zsh_plugins.txt`** — one bundle per line. Syntax highlighting must be last.
 
@@ -163,7 +183,7 @@ source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 antidote load
 ```
 
-## Verify
+### Verify
 
 | Check             | Command                    | Expected            |
 | ----------------- | -------------------------- | ------------------- |
@@ -177,7 +197,7 @@ Functional test (visual):
 
 - **Autosuggestions** — retype a past command → grey completion, accept with `→`
 - **Syntax highlighting** — `ls` green, `lsss` red
-- **History substring** — type 2-3 chars, `↑` filters instead of walking history
+- **History substring** — type 2–3 chars, `↑` filters instead of walking history
 - **Completions** — `git che<TAB>` → `checkout`
 
 ### After changing `.zsh_plugins.txt`
@@ -189,7 +209,7 @@ exec zsh           # regenerate static file and reload
 
 ## **Starship** prompt engine
 
-[Starship](https://starship.rs/)
+https://starship.rs/
 
 Prompt engine. Replaces powerlevel10k. Requires a Nerd Font (see antidote-setup).
 
@@ -207,10 +227,7 @@ Apply a preset — **write to the real path, not through the symlink**:
 starship preset catppuccin-powerline -o ~/dotfiles/starship.toml --force
 ```
 
-Browse presets with screenshots:
-
-[Starship presets](https://starship.rs/presets/)
-
+Browse presets with screenshots: https://starship.rs/presets/
 List locally: `starship preset --list`
 
 Matches the Ghostty `catppuccin-mocha` theme. Flavour is set by `palette` in the toml
@@ -256,53 +273,60 @@ disabled = true
 disabled = true
 ```
 
-## VSCode and dev tools
+## Env handler
 
-[Visual Studio Code](https://code.visualstudio.com/)
+https://mise.jdx.dev/
 
-Install code as PATH keyword: `⌘ + Shift + P` → `Shell Command: Install 'code' command in PATH`
+## MacOS Defaults & settings
 
-[Claude Code](https://claude.com/product/claude-code)
+### Defaults
 
-[Docker Desktop](https://www.docker.com/products/docker-desktop/?at_exp=DO103.B)
+https://macos-defaults.com/dock/autohide.html
 
-### **Make 'git open' open the repository in the browser**
+https://macos-defaults.com/dock/autohide-time-modifier.html
 
-`npm install --global git-open`
+https://macos-defaults.com/dock/autohide-delay.html
 
-Use by typing `git open` in a reposetory.
+**Fade hidden apps in dock:**
 
-Docs:
+```jsx
+defaults write com.apple.Dock showhidden -bool true; killall Dock
+```
 
-[git-open (npm)](https://www.npmjs.com/package/git-open?activeTab=readme)
+### Finder
 
-### Env handler
+```bash
+mkdir ~/code && mkdir ~/torrenting && mkdir ~/youtube && mkdir ~/bots
+```
 
-[mise](https://mise.jdx.dev/)
+Remember that to show hidden folders in Finder, use `command + shift + .`
 
-### Neovim
-
-[Neovim](https://neovim.io/)
-
-## MacOS Defaults
-
-[Dock autohide](https://macos-defaults.com/dock/autohide.html)
-
-[Dock autohide time modifier](https://macos-defaults.com/dock/autohide-time-modifier.html)
-
-[Dock autohide delay](https://macos-defaults.com/dock/autohide-delay.html)
-
-Hidden is faded: `defaults write com.apple.Dock showhidden -bool true; killall Dock`
-
-## Improve finder GUI
+**Improve GUI**
 
 - View → Show path bar
 - View → Show tab bar
 - View → Show status bar
+- View → Sort by → Name
 - View → Sort by → Snap to grid
 - More options: Show View Options (⌘J)
+- Finder settings (⌘ + ,) → Advanced → _In windows when sorting by name_
 
-## Text replacements
+### Keyboard shortcuts
+
+Settings → Keyboard → Keyboard Shortcuts
+
+- Mission Control → Show Notificatioin Center: **⌥ `**
+
+### Hot corners
+
+Settings → Desktop & Dock → Hot Corners
+
+- Up left: Mission control
+- Up right: Notification Center
+
+### Text replacements
+
+Settings → Keyboard → Text Replacements
 
 | Replace    | With                |
 | ---------- | ------------------- |
@@ -318,7 +342,7 @@ Hidden is faded: `defaults write com.apple.Dock showhidden -bool true; killall D
 | `/deg`     | °                   |
 | `/euro`    | €                   |
 | `/globe`   | 🌐                  |
-| `/idk`     | ¯\_(ツ)\_/¯         |
+| `/idk`     | ¯\\\_(ツ)\_/¯       |
 | `/inf`     | ∞                   |
 | `/j`       | ✔                   |
 | `/opt`     | ⌥                   |
@@ -327,52 +351,29 @@ Hidden is faded: `defaults write com.apple.Dock showhidden -bool true; killall D
 | `/tlf`     | +47 num             |
 | `/tm`      | ™                   |
 | `/x`       | ✘                   |
-| `gm`       | example@gmail.com   |
+| `gm`       | gmail               |
 | `mvhø`     | Med Vennlig Hilsen, |
 | `orgv`     | num                 |
 
-## Folders
-
-```bash
-mkdir ~/code && mkdir ~/torrenting && mkdir ~/youtube && mkdir ~/bots
-```
-
 # Applications
 
-[Chrome](https://www.google.com/chrome/)
-
-[Logi Options+](https://www.logitech.com/en-eu/software/logi-options-plus)
-
-[Rectangle](https://rectangleapp.com/)
-
-[1Password](https://1password.com/downloads/mac)
-
-[Notion](https://www.notion.com/desktop)
-
-[CleanShot](https://cleanshot.com/)
-
-[Wispr Flow](https://wisprflow.ai/)
-
-[Freedom](https://freedom.to/downloads?utm_source=dashboard)
-
-[Elmedia Player](https://www.elmedia-video-player.com/)
-
-[Mullvad VPN](https://mullvad.net/en)
-
-[DisplayBuddy](https://displaybuddy.app/)
-
-[Adobe Creative Cloud](https://helpx.adobe.com/no/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-desktop-app-from-web.html)
-
-[DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve)
-
-[Affinity](https://www.affinity.studio/)
-
-[PDF Expert](https://pdfexpert.com/)
-
-[Numi](https://numi.app/)
-
-[Postico 2](https://eggerapps.at/postico2/)
-
+- https://www.google.com/chrome/
+- https://www.logitech.com/en-eu/software/logi-options-plus
+- https://rectangleapp.com/
+- https://1password.com/downloads/mac
+- https://www.notion.com/desktop
+- https://cleanshot.com/
+- https://wisprflow.ai/
+- https://freedom.to/downloads?utm_source=dashboard
+- https://www.elmedia-video-player.com/
+- https://mullvad.net/en
+- https://displaybuddy.app/
+- https://helpx.adobe.com/no/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-desktop-app-from-web.html
+- https://www.blackmagicdesign.com/products/davinciresolve
+- https://www.affinity.studio/
+- https://pdfexpert.com/
+- https://numi.app/
+- https://eggerapps.at/postico2/
 - BitTorrent Web
 
 ## **App store**
@@ -388,23 +389,16 @@ mkdir ~/code && mkdir ~/torrenting && mkdir ~/youtube && mkdir ~/bots
 
 ### Brew or command line installs
 
-Youtube downloader:
-
-[yt-dlp (GitHub)](https://github.com/yt-dlp/yt-dlp)
-
-[yt-dlp (Homebrew)](https://formulae.brew.sh/formula/yt-dlp#default)
-
-[remctl — Power User Reminders CLI](https://www.macstories.net/stories/introducing-remctl-the-power-user-reminders-cli-for-macos-and-ai-agents/)
-
-[Typst](https://typst.app/open-source)
+- https://github.com/yt-dlp/yt-dlp https://formulae.brew.sh/formula/yt-dlp#default
+- https://www.macstories.net/stories/introducing-remctl-the-power-user-reminders-cli-for-macos-and-ai-agents/
+- https://typst.app/open-source
 
 ## Apps I consider
 
-[Mac Stats](https://mac-stats.com/)
-
-[Typeless](https://www.typeless.com/)
-
-[TinkerTool](https://www.bresink.com/osx/0TinkerTool/download.php)
+- https://mac-stats.com/
+- https://www.typeless.com/
+- https://www.bresink.com/osx/0TinkerTool/download.php
+- https://neovim.io/
 
 ## Other
 
