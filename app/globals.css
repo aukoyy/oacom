@@ -11,4 +11,19 @@
   .link-hover {
     @apply hover:text-sky-700;
   }
+
+  .prose :where(:not(pre) > code)::before,
+  .prose :where(:not(pre) > code)::after {
+    content: none !important;
+  }
+
+  .prose-mdx {
+    @apply prose-code:before:content-none prose-code:after:content-none
+      prose-code:font-mono prose-code:bg-gray-100 prose-code:px-1
+      prose-code:py-0.5 prose-code:rounded prose-code:font-normal;
+
+    & :where(:not(pre) > code) {
+      font-family: var(--font-geist-mono), ui-monospace, monospace;
+    }
+  }
 }
