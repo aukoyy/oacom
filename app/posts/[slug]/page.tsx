@@ -3,7 +3,7 @@ import { getPostBySlug, getAllPosts } from '@/lib/mdx';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import remarkGfm from 'remark-gfm';
-import { ExternalLink } from '@/app/components/ExternalLink';
+import { mdxComponents } from '@/lib/mdx-components';
 
 export async function generateMetadata({
   params,
@@ -54,9 +54,7 @@ export default async function Page({
       <article className="prose prose-lg max-w-none [&_a]:text-sky-500 [&_a]:hover:text-sky-700 [&_pre]:overflow-x-scroll [&_pre]:max-w-[calc(100vw-2rem)] [&_pre]:p-4 [&_pre]:rounded-md [&_code]:text-sm">
         <MDXRemote
           source={post.content}
-          components={{
-            ExternalLink,
-          }}
+          components={mdxComponents}
           options={{
             mdxOptions: {
               remarkPlugins: [remarkGfm],
