@@ -38,10 +38,15 @@ export default function About() {
                 <h2 className="text-2xl font-light text-slate-700">
                   Recent Work Experience
                 </h2>
-                <h3 className="mt-4 text-lg">Senior Cloud Engineer</h3>
+                <h3 className="mt-4 text-lg">Platform Engineer</h3>
                 <p>
-                  Fremtind Forsikring AS <br />
-                  <span className="text-gray-500">Aug 2024 - now</span>
+                  Flowcase <br />
+                  <span className="text-gray-500">Sep 2026 - now</span>
+                </p>
+                <h3 className="mt-4 text-lg">Senior Developer</h3>
+                <p>
+                  Fremtind <br />
+                  <span className="text-gray-500">Aug 2024 - Feb 2026</span>
                 </p>
               </div>
               <div>
@@ -66,7 +71,8 @@ export default function About() {
               <Link
                 href="/about/oyvind-aukner-cv.pdf"
                 target="_blank"
-                className="flex space-x-1 text-lg font-semibold cursor-pointer link"
+                className="hidden space-x-1 text-lg font-semibold cursor-pointer link"
+                // className="flex space-x-1 text-lg font-semibold cursor-pointer link"
               >
                 <p>View resume</p>
                 <ExternalLinkIcon />
