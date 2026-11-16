@@ -29,6 +29,17 @@ oyvind.auk\@gmail.com ·
 == Experience
 
 #work(
+  title: "Platform Engineer",
+  location: "Oslo, Norway",
+  company: "Flowcase AS · CV platform",
+  dates: dates-helper(start-date: "Sep 2026", end-date: "Now"),
+)
+- Owned and evolved AWS infrastructure using Terraform.
+- Own the observability stack (Grafana, Tempo, Prometheus/InfluxDB-backed dashboards) on Kubernetes: led the Grafana v13 upgrade and the Tempo 3 migration, including an HA design for a spot/Karpenter cluster
+- Maintain shared Kubernetes templating (ytt) libraries used across services, fixing cross-cutting issues such as Grafana dashboard UID limits
+- Review infrastructure and security PRs across the platform services (API gateway, feature flags, metrics), and handle AWS IAM and account hygiene
+
+#work(
   title: "Senior Cloud Engineer",
   location: "Oslo, Norway",
   company: "Fremtind Forsikring AS · National insurance provider",
