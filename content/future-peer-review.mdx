@@ -1,0 +1,38 @@
+---
+title: "Share your insight, not just code"
+slug: "future-peer-review"
+date: "2026-12-10"
+excerpt: "Code is no longer expensive, developer attention still is. Why I think we should peer review the plan before anyone writes the code."
+publish: false
+---
+
+> Forgive the length of my letter, I did not have time to write a shorter one.\
+> — paraphrasing Blaise Pascal
+
+Our world has changed. Code is no longer expensive, developer attention still is. As platform people we really want to serve our devs and help them thrive. Part of our job is to remove friction and create delightful DX. And often times the developer who are butting up against something, sees most clearly what needs to change in order to move faster or get unblocked. This is valuable insight!
+
+The question however, becomes how do we most effectively convey this insight. The options are: tap on shoulder, write a message, tell the room, create an issue in some issue tracking system, or of course ask an agent to solve your problem and create the pull request. That last one might seam like the fastest and straightest line to our goal. And for sufficiently small and well understood changes it is!
+
+There is another option however. Write it up as a plan in the issue and get the codeowners to agree before anyone writes any code. Instead of peer reviewing after the agent has made all the (possibly wrong) decisions, peer review can happen after humans and perhaps agents in tandem have done the research and decided on an approach. Besides, I don't want my job to be signing off on work where I was not in the room to partake in all the interesting engineering decisions.
+
+In the olden days of several months ago, if someone took the time to draft up a large code change spanning many files and hundreds or even thousands of codeline changes, rejecting it could be seen as quite rude. An implementation puts the reviewer in the position of saying no to something that's already done. A plan doesn't. It's the difference between a recipe and a meal; it's far easier, and more socially acceptable, to push back on a recipe than to reject a finished meal. Experience backs this up. In his talk Pull Requests Are Dead, Long Live Peer Review[^ratcliffe], Dylan Ratcliffe shares what his team at Overmind measured: a rejected plan costs about 40 minutes, a rejected PR about 16 hours. Reviewers were 2.8× more likely to give feedback on a plan, and 8% of plans were abandoned before a single line of code was written. His talk inspired this article, but it should be mentioned that he runs a company that grows on the back of those claims.
+
+I would like to suggest that when we have a problem or change request, instead of diving into code right away, consider the following approach: first raise it with the codeowners and see if they can help you in how to approach solving your issue. And if the want is there to dive into a solution, consider spending those tokens on research and path-finding for a comprehensive and easy to follow plan instead of code. It's even possible to implement just to test feasibility and throw away the code. The code maintainers can then have the ability to take part in the implementation and architectural choices right from the start, rather then having to decipher what already baked code is actually trying to solve for, after the fact.
+
+I have a confession to make. I have on several occasions tried spending a bit more time on the description in our issue tracker, and then I've just fed it to Claude as a prompt. I mean that literally as in `implement: <link-to-issue>`. To my delight, the agent has then come up with either the solution, or a great starting point. I think this direction is really where things are going. So does Linear, which is building agents you assign issues to like a teammate[^linear]. If the issue happens to include a fully thought out implementation-plan.md; all the better.
+
+The plan can be co-authored by agents, it doesn't matter. What matters is that humans partook, agreed on and signed off on a detailed enough plan so that the generated code would produce the desired outcome. Once the decisions are made, the plan can be handed off to an agent.
+
+The point I am trying to make is this. When given the right prompt, context and plan, it's about as easy for a codeowner to generate the actual code as it is for the feature requester. This is just like a pre-approved change. The agent loop can't possible exit before it has done exactly what you said in the plan. Another trend that points in this direction, is the string of open source projects that do not accept pull requests any longer[^oss].
+
+In closing, take the time to write a shorter letter. Share your insight effectively, not just your (agents) code.
+
+[^ratcliffe]: Dylan Ratcliffe, [Pull Requests Are Dead, Long Live Peer Review](https://www.youtube.com/watch?v=5lq5zp6wYbQ).
+
+[^linear]: Linear, [linear.app/next](https://linear.app/next). See also [Feature overview: Linear cloud coding agent](https://www.youtube.com/watch?v=MBqlLGilgpo).
+
+[^oss]: Examples of open source projects limiting outside pull requests:
+
+    - Ladybird: "code changes to the Ladybird codebase will only be introduced by project maintainers." 5 June 2026. [Changing how we develop Ladybird](https://ladybird.org/posts/changing-how-we-develop-ladybird/)
+    - Ghostty: pull requests must be linked to an accepted issue, and PRs from contributors who haven't been vouched for are closed automatically. [CONTRIBUTING.md](https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md), [AI_POLICY.md](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md)
+    - Sindre Sorhus: "Due to AI, I have disabled external pull requests on all my repos." 1 October 2026. [x.com/sindresorhus](https://x.com/sindresorhus/status/2105693826690298314)
